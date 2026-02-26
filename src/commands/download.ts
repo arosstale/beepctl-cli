@@ -3,7 +3,7 @@ import { basename } from "node:path";
 import { Command } from "commander";
 import kleur from "kleur";
 import { getClient } from "../lib/client.js";
-import { handleError } from "../lib/errors.js";
+import { handleCommandError } from "../lib/command-utils.js";
 
 export const downloadCommand = new Command("download")
 	.description("Download a message attachment")
@@ -36,6 +36,6 @@ export const downloadCommand = new Command("download")
 				console.log(kleur.dim(`   Filename: ${basename(localPath)}`));
 			}
 		} catch (error) {
-			handleError(error);
+			handleCommandError(error);
 		}
 	});

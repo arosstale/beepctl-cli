@@ -2,8 +2,8 @@ import { Command } from "commander";
 import kleur from "kleur";
 import { isValidChatId, resolveAlias } from "../lib/aliases.js";
 import { getClient } from "../lib/client.js";
+import { handleCommandError } from "../lib/command-utils.js";
 import { getConfig } from "../lib/config.js";
-import { handleError } from "../lib/errors.js";
 
 export const archiveCommand = new Command("archive")
 	.description("Archive or unarchive a chat")
@@ -32,6 +32,6 @@ export const archiveCommand = new Command("archive")
 				console.log(kleur.dim(`  Chat: ${chatId}`));
 			}
 		} catch (error) {
-			handleError(error);
+			handleCommandError(error);
 		}
 	});

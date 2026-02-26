@@ -1,7 +1,7 @@
 import { Command } from "commander";
 import kleur from "kleur";
 import { getClient } from "../lib/client.js";
-import { handleError } from "../lib/errors.js";
+import { handleCommandError } from "../lib/command-utils.js";
 
 export const accountsCommand = new Command("accounts")
 	.description("List connected accounts")
@@ -24,6 +24,6 @@ export const accountsCommand = new Command("accounts")
 				console.log(kleur.dim(`    ID: ${account.accountID}\n`));
 			}
 		} catch (error) {
-			handleError(error);
+			handleCommandError(error);
 		}
 	});

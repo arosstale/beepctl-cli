@@ -3,11 +3,9 @@ import kleur from "kleur";
 import { isValidChatId, resolveAlias } from "../lib/aliases.js";
 import type { ChatListResponse } from "../lib/client.js";
 import { getClient } from "../lib/client.js";
+import { handleCommandError, SEPARATOR } from "../lib/command-utils.js";
 import { getConfig } from "../lib/config.js";
 import { parseRelativeDate } from "../lib/dates.js";
-import { handleError } from "../lib/errors.js";
-
-const SEPARATOR = kleur.dim("─".repeat(50));
 
 export const chatsCommand = new Command("chats").description("Manage chats");
 
@@ -43,7 +41,7 @@ chatsCommand
 
 			printChatList(chats, options, activityAfter, activityBefore);
 		} catch (error) {
-			handleError(error);
+			handleCommandError(error);
 		}
 	});
 
@@ -94,7 +92,7 @@ chatsCommand
 			}
 			console.log();
 		} catch (error) {
-			handleError(error);
+			handleCommandError(error);
 		}
 	});
 
@@ -129,7 +127,7 @@ chatsCommand
 			console.log(kleur.green("Chat created successfully!"));
 			console.log(kleur.dim(`   Chat ID: ${result.chatID}`));
 		} catch (error) {
-			handleError(error);
+			handleCommandError(error);
 		}
 	});
 

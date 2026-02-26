@@ -1,9 +1,7 @@
 import { Command } from "commander";
 import kleur from "kleur";
 import { getClient } from "../lib/client.js";
-import { handleError } from "../lib/errors.js";
-
-const SEPARATOR = kleur.dim("─".repeat(50));
+import { handleCommandError, SEPARATOR } from "../lib/command-utils.js";
 
 export const contactsCommand = new Command("contacts").description("Search contacts");
 
@@ -45,6 +43,6 @@ contactsCommand
 			}
 			console.log();
 		} catch (error) {
-			handleError(error);
+			handleCommandError(error);
 		}
 	});

@@ -2,8 +2,8 @@ import { Command } from "commander";
 import kleur from "kleur";
 import { isValidChatId, resolveAlias } from "../lib/aliases.js";
 import { getClient } from "../lib/client.js";
+import { handleCommandError } from "../lib/command-utils.js";
 import { getConfig } from "../lib/config.js";
-import { handleError } from "../lib/errors.js";
 
 export const focusCommand = new Command("focus")
 	.description("Bring Beeper Desktop to foreground")
@@ -33,7 +33,7 @@ export const focusCommand = new Command("focus")
 				process.exit(1);
 			}
 		} catch (error) {
-			handleError(error);
+			handleCommandError(error);
 		}
 	});
 
